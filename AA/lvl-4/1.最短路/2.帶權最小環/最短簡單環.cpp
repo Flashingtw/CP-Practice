@@ -37,8 +37,8 @@ typedef vector<vpll> vvpll;
 
 const int INF = 1e9+9;
 const ll LINF = (1LL<<62);
-ll matr[505][505];
-ll dp[505][505];
+ll matr[520][520];
+ll dp[520][520];
 int main() {
     ios::sync_with_stdio(0),cin.tie(0);
     int n;
