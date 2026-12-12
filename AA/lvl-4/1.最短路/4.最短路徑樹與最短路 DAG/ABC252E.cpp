@@ -57,12 +57,13 @@ int main() {
     priority_queue<pll,vpll,greater<pll>> pq;
     vl dist(n+1,LINF);
     dist[1] = 0;
+    pq.push({0,1});
     while(!pq.empty()){
         auto [d,u] = pq.top();
         pq.pop();
         if(d>dist[u]) continue;
         for(auto [v,c]:adj[u]){
-            if(d+c>dist[v]){
+            if(dist[v]>d+c){
                 dist[v] = d+c;
                 pq.push({d+c,v});
             }
@@ -71,8 +72,8 @@ int main() {
     vi p(n+1);
     REP(i,0,m){
         auto [u,v,c] = edg[i];
-        if(dist[u]+c==dist[v]&&!p[u]) p[u] = i;
-        if(dist[v]+c==dist[u]&&!p[v]) p[v] = i;
+        if(dist[u]+c==dist[v]&&!p[v]) p[v] = i+1;
+        if(dist[v]+c==dist[u]&&!p[u]) p[u] = i+1;
     }
     REP(i,2,n+1){
         cout << p[i] << ' ';
