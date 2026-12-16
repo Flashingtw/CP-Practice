@@ -1,35 +1,30 @@
 #include <bits/stdc++.h>
 using namespace std;
-typedef long long ll;
-
-ll mod;
-
-ll f(ll base, ll p){
-    ll res=1;
-    while(p>0){
-        if(p&1) res = (res*base)%mod;
-        base = (base*base)%mod;
-        p>>=1;
-    }
-    return res;
-}
-
-string s;
-ll ff(int idx){
-    if(idx==0) return s[0]-'0';
-    return (ff(idx-1)*10+(s[idx]-'0'))%mod;
-}
-
-int main(){
+const int N=1e5+5;
+vector<int> adj[N];
+int main() {
     ios::sync_with_stdio(0),cin.tie(0);
-    ll y;
-    cin>>s>>y>>mod;
-    /*
-    ll x=0;
-    for(char c:s){
-        x = (x*10)%mod;
-        x = (x+(c-'0'))%mod;
+    int n,m;
+    cin>>n>>m;
+    for(int i=0;i<m;i++){
+        int a,b;
+        cin>>a>>b;
+        adj[a].push_back(b);
+        adj[b].push_back(a);
     }
-    */
-    cout << f(ff(s.size()-1),y) << '\n';
+    queue<int> q;
+    vector<int> vis(n+1);
+    vector<int> dist(n+1);
+    q.push(1);
+    vis[1]=1;
+    while(!q.empty()){
+        int u = q.front();
+        q.pop();
+        for(int v:adj[u]){
+            if(vis[v]==1)continue;
+            q.push(v);
+            vis[v]=1;
+            dist[v]=dist[u]+1;
+        }
+    }
 }
