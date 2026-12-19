@@ -1,35 +1,40 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef long long ll;
+const int N = 2e5+5;
+ll a[N];
+int n,k;
 
-ll mod;
-
-ll f(ll base, ll p){
-    ll res=1;
-    while(p>0){
-        if(p&1) res = (res*base)%mod;
-        base = (base*base)%mod;
-        p>>=1;
+bool chk(ll tar){
+    ll sum=0;
+    int cnt=1;    
+    for(int i=1;i<=n;i++){
+        if(a[i]>tar) return 0;
+        if(sum+a[i]>tar){
+            sum = a[i];
+            cnt++;
+        }
+        else sum+=a[i];
     }
-    return res;
-}
-
-string s;
-ll ff(int idx){
-    if(idx==0) return s[0]-'0';
-    return (ff(idx-1)*10+(s[idx]-'0'))%mod;
+    return cnt<=k;
 }
 
 int main(){
-    ios::sync_with_stdio(0),cin.tie(0);
-    ll y;
-    cin>>s>>y>>mod;
-    /*
-    ll x=0;
-    for(char c:s){
-        x = (x*10)%mod;
-        x = (x+(c-'0'))%mod;
+    cin>>n>>k;
+    for(int i=1;i<=n;i++){
+        cin>>a[i];
     }
-    */
-    cout << f(ff(s.size()-1),y) << '\n';
+    ll l=1,r=1e18;
+    ll ans=0;
+    while(l<=r){
+        ll mid = l+((r-l)/2);
+        if(chk(mid)){
+            ans = mid;
+            r = mid-1;
+        }
+        else{
+            l = mid+1;
+        }
+    }
+    cout << ans << '\n';
 }
