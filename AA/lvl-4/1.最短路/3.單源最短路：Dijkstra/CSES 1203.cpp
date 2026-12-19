@@ -37,8 +37,23 @@ typedef vector<vpll> vvpll;
 
 const int INF = 1e9+9;
 const ll LINF = (1LL<<62);
+const int N = 1e5+5;
+int n,m;
+
+void dij(vvpll &adj,vl &d,int st){
+
+}
 
 int main() {
     ios::sync_with_stdio(0),cin.tie(0);
-    
+    cin>>n>>m;
+    vvpll adj(n+1);
+    vvpll readj(n+1);
+    REP(i,0,m){
+        int u,v,w;
+        cin>>u>>v>>w;
+        adj[u].push_back({v,w});
+        readj[v].push_back({u,w});
+    }
+
 }
