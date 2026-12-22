@@ -65,25 +65,27 @@ int main() {
         g[a][b]=2;
     }
     queue<state> q;
-    q.push({0,0,0});
-    vis[0][0][0]=1;
+    REP(i,0,4){
+        q.push({0,0,i});
+        vis[0][0][i]=1;
+    }
     while(!q.empty()){
         auto [x,y,dir] = q.front();
         q.pop();
+        if(x==si&&y==sj){
+            cout << d[x][y][dir] << '\n';
+            return 0;
+        }
         for(int dd=0;dd<4;dd++){
+            if((dir+2)%4==dd) continue;
             if(g[x][y]==2&&(dir+1)%4==dd) continue; 
             int nx = x+dx[dd];
             int ny = y+dy[dd];
-            if(nx<0||nx>n||ny<0||ny>m||g[nx][ny]==1||vis[nx][ny][dd]) continue;
+            if(nx<0||nx>=n||ny<0||ny>=m||g[nx][ny]==1||vis[nx][ny][dd]) continue;
             q.push({nx,ny,dd});
             d[nx][ny][dd] = d[x][y][dir]+1;
             vis[nx][ny][dd] = 1;
         }
     }
-    int ans=INF;
-    for(int i=0;i<4;i++){
-        if(!vis[si][sj][i]) continue;
-        ans = min(ans,d[si][sj][i]);
-    }
-    cout << ans << '\n';
 }
+//實作細節挺炸裂
