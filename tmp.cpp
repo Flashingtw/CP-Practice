@@ -1,40 +1,35 @@
 #include <bits/stdc++.h>
 using namespace std;
-typedef long long ll;
-const int N = 2e5+5;
-ll a[N];
-int n,k;
+const int N=105;
+vector<int>adj[N];
+int vis[N];
 
-bool chk(ll tar){
-    ll sum=0;
-    int cnt=1;    
-    for(int i=1;i<=n;i++){
-        if(a[i]>tar) return 0;
-        if(sum+a[i]>tar){
-            sum = a[i];
-            cnt++;
-        }
-        else sum+=a[i];
+void dfs(int u){
+    for(int i:adj[u]){
+        if(vis[i])continue;
+        vis[i]=1;
+        dfs(i);
+
     }
-    return cnt<=k;
 }
 
-int main(){
-    cin>>n>>k;
+int main() {
+    ios::sync_with_stdio(0),cin.tie(0);
+    int n,m;
+    cin>>n>>m;
+    for(int i=0;i<m;i++){
+        int a,b;
+        cin>>a>>b;
+        adj[a].push_back(b);
+        adj[b].push_back(a);
+    }
+    int ans=0;
     for(int i=1;i<=n;i++){
-        cin>>a[i];
-    }
-    ll l=1,r=1e18;
-    ll ans=0;
-    while(l<=r){
-        ll mid = l+((r-l)/2);
-        if(chk(mid)){
-            ans = mid;
-            r = mid-1;
-        }
-        else{
-            l = mid+1;
+        if(!vis[i]){
+            vis[i]=1;
+            dfs(i);
+            ans++;
         }
     }
-    cout << ans << '\n';
+    cout<<ans;
 }
