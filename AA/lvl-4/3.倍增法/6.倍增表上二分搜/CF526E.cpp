@@ -39,6 +39,7 @@ const int INF = 1e9+9;
 const ll LINF = (1LL<<62);
 const int N = 1e6+5;
 ll a[N];
+//挑一段出來一定會有一個切點切在裡面,為了複雜度所以挑最短的那條,枚舉裡面的那幾個切點即可
 int main() {
     ios::sync_with_stdio(0),cin.tie(0);
     int n,t;
