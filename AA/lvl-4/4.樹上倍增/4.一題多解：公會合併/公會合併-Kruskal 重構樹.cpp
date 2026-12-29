@@ -38,11 +38,13 @@ const ll LINF = (1LL<<62);
 const int N = 2e5+5;
 
 int p[2*N],up[20][2*N],d[2*N];
-
+int rt[2*N],tim[2*N];
 struct DSU{
     int n;
     vi p,sz;
-    DSU(int _n) : n(_n),p(_n+1),sz(_n+1) {};
+    DSU(int _n) : n(_n),p(_n+1),sz(_n+1,1) {
+        iota(ALL(p),0);
+    };
     int f(int x){
         if(p[x]==x) return x;
         return p[x] = f(p[x]);
@@ -67,7 +69,7 @@ int adv(int x,int k){
 }
 
 int lca(int u,int v){
-    if(d[u]<d[v]) swap(u,v);
+    if(d[u]>d[v]) swap(u,v);
     v = adv(v,d[v]-d[u]);
     if(u==v) return u;
     for(int i=19;i>=0;i--){
@@ -83,6 +85,7 @@ int main() {
     ios::sync_with_stdio(0),cin.tie(0);
     int n,q;
     cin>>n>>q;
+    REP(i,1,n+1) rt[i]=i;
     int cur=n+1;
     DSU dsu(n);
     vpii query;
@@ -90,9 +93,17 @@ int main() {
         int t,u,v;
         cin>>t>>u>>v;
         if(t==1){
-            if(dsu.merge(u,v)){
-                up[0][u] = cur;
-                up[0][v] = cur++;
+            if(t==1){
+                int ru=dsu.f(u);
+                int rv=dsu.f(v);
+                if(ru==rv) continue;
+                up[0][rt[ru]]=cur;
+                up[0][rt[rv]]=cur;
+                tim[cur]=i;
+                dsu.merge(ru,rv);
+                rt[dsu.f(ru)]=cur;
+
+                cur++;
             }
         }
         else{
@@ -100,9 +111,15 @@ int main() {
             else query.push_back({-1,-1});
         }
     }
-    for(int i=cur-1;i>=0;i--){
+    for(int i=cur-1;i>=1;i--){
         int par = up[0][i];
-        d[par] = 
+        if(par==0){
+            up[0][i]=i;
+            d[i]=0;
+        }
+        else{
+            d[i]=d[par]+1;
+        }
     }
     for(int k=1;k<20;k++){
         for(int i=1;i<cur;i++){
@@ -115,6 +132,6 @@ int main() {
             cout << -1 << '\n';
             continue;
         }
-        
+        cout << tim[lca(u,v)] << '\n';
     }
 }
