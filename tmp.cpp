@@ -1,35 +1,29 @@
 #include <bits/stdc++.h>
 using namespace std;
-const int N=105;
-vector<int>adj[N];
-int vis[N];
+const int N = 505;
 
-void dfs(int u){
-    for(int i:adj[u]){
-        if(vis[i])continue;
-        vis[i]=1;
-        dfs(i);
-
-    }
-}
-
+int a[N][N];
+char m[N][N];
+long long dp[N];
 int main() {
     ios::sync_with_stdio(0),cin.tie(0);
-    int n,m;
-    cin>>n>>m;
-    for(int i=0;i<m;i++){
-        int a,b;
-        cin>>a>>b;
-        adj[a].push_back(b);
-        adj[b].push_back(a);
-    }
-    int ans=0;
+    int n;
+    cin>>n;
     for(int i=1;i<=n;i++){
-        if(!vis[i]){
-            vis[i]=1;
-            dfs(i);
-            ans++;
+        for(int j=i+1;j<=n;j++){
+            cin>>m[i][j]>>a[i][j];
         }
     }
-    cout<<ans;
+    dp[1] = 1;
+    for(int i=2;i<=n;i++){
+        dp[i] = 9e18+1;
+        for(int j=1;j<i;j++){
+            if(m[j][i]=='+'){
+                dp[i] = min(dp[i],dp[j]+a[j][i]);
+            }
+            else{
+                dp[i] = min(dp[i],dp[j]*a[j][i]);
+            }
+        }
+    }
 }
