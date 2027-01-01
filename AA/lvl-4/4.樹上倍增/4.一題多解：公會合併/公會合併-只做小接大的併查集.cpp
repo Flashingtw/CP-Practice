@@ -54,7 +54,7 @@ int main() {
         t[i] = INF;
     }
 
-    REP(i,1,n+1){
+    REP(i,1,q+1){
         int ty,x,y;
         cin>>ty>>x>>y;
         if(ty==1){
