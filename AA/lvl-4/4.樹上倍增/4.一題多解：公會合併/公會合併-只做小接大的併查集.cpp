@@ -80,6 +80,7 @@ int main() {
                         y = p[y];
                     }
                 }
+                cout << ans << '\n';
             }
             else cout << -1 << '\n';
         }
