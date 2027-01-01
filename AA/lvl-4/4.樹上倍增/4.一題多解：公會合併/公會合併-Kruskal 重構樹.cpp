@@ -89,6 +89,7 @@ int main() {
     int cur=n+1;
     DSU dsu(n);
     vpii query;
+    
     REP(i,1,q+1){
         int t,u,v;
         cin>>t>>u>>v;
@@ -97,6 +98,7 @@ int main() {
                 int ru=dsu.f(u);
                 int rv=dsu.f(v);
                 if(ru==rv) continue;
+                
                 up[0][rt[ru]]=cur;
                 up[0][rt[rv]]=cur;
                 tim[cur]=i;
@@ -111,6 +113,7 @@ int main() {
             else query.push_back({-1,-1});
         }
     }
+    
     for(int i=cur-1;i>=1;i--){
         int par = up[0][i];
         if(par==0){
@@ -121,6 +124,7 @@ int main() {
             d[i]=d[par]+1;
         }
     }
+
     for(int k=1;k<20;k++){
         for(int i=1;i<cur;i++){
             up[k][i] = up[k-1][up[k-1][i]];
