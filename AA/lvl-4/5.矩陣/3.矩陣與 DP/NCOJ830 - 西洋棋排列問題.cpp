@@ -37,8 +37,39 @@ typedef vector<vpll> vvpll;
 
 const int INF = 1e9+9;
 const ll LINF = (1LL<<62);
+const int mod = 1e9+7;
+typedef vvl mat;
+
+mat operator*(const mat &a,const mat &b){
+    int n = SZ(a);
+    int m = SZ(b);
+    int p = SZ(b[0]);
+    mat c(n,vl(p));
+    for(int i=0;i<n;i++){
+        for(int k=0;k<m;k++){
+            for(int j=0;j<p;j++){
+                c[i][j] = (c[i][j] + a[i][k]*b[k][j])%mod;
+            }
+        }
+    }
+    return c;
+}
 
 int main() {
     ios::sync_with_stdio(0),cin.tie(0);
-    //2*a[n-2]+4*a[n-1] a[0]=1,a[1]=4 , a[2] = 18 
+    ll n;
+    cin>>n;
+    mat res(1,vl(4));
+    res = {{1,0,0,0}};
+    mat base(4,vl(4,1));
+    for(int i=0;i<4;i++){
+        base[i][i] = 4;
+        base[i][3-i] = 0;
+    }
+    while(n){
+        if(n&1) res = res*base;
+        base = base*base;
+        n>>=1;
+    }
+    cout << res[0][0] << '\n';
 }

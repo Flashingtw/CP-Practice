@@ -4,6 +4,7 @@ using namespace std;
 #define PB push_back
 #define EB emplace_back
 #define f first
+#define s second
 #define ALL(x) (x).begin(),(x).end()
 #define RALL(x) (x).rbegin(),(x).rend()
 #define SZ(x) (int)(x).size()
@@ -35,75 +36,60 @@ typedef vector<vpii> vvpii;
 typedef vector<vpll> vvpll;
 
 const int INF = 1e9+9;
-const ll LINF = (1LL<<62);
-const int mod = 1e9+7;
-int MATRIX_SIZE;
-int matr[105][105];
-ll A[2][105][105];
-ll a[2][105];
-int nn,q;
+const ll LINF = 4e18+9;
+const ll mod = 1e9+7;
+const ll MOD = 998244353;
 
-void ADD(long long &x, long long v) {
-    x = (x + v) % mod;
-}
+typedef vvl mat;
 
-void query(){
-    string s;
-    ll n;
-    cin>>s>>n;
-    for(int i=0;i<nn;i++){
-        if(s[i]=='1') a[0][i] = 1;
-        else a[0][i] = 0;
-    }
-    for(int i=0;i<nn;i++){
-        for(int j=0;j<nn;j++){
-            A[0][i][j] = matr[i][j];
-        }
-    }
-    int now = 0, nxt = 1;
-    while(n) {
-        if(n & 1) {
-            memset(a[nxt], 0, sizeof(a[nxt]));
-            for(int i = 0; i < MATRIX_SIZE; i++) {
-                for(int j = 0; j < MATRIX_SIZE; j++) {
-                    ADD(a[nxt][j], a[now][i] * A[now][i][j]);
-                }
-            }
-        } else {
-            memcpy(a[nxt], a[now], sizeof(a[now]));
-        }
-        memset(A[nxt], 0, sizeof(A[nxt]));   // 矩陣自己平方：2^j 步 → 2^(j+1) 步
-        for(int i = 0; i < MATRIX_SIZE; i++) {
-            for(int j = 0; j < MATRIX_SIZE; j++) {
-                for(int k = 0; k < MATRIX_SIZE; k++) {
-                    ADD(A[nxt][i][k], A[now][i][j] * A[now][j][k]);
-                }
+mat operator*(const mat &a,const mat &b){
+    int n = SZ(a);
+    int m = SZ(b);
+    int p = SZ(b[0]);
+    mat c(n,vl(p));
+    for(int i=0;i<n;i++){
+        for(int k=0;k<m;k++){
+            for(int j=0;j<p;j++){
+                c[i][j] = (c[i][j]+a[i][k]*b[k][j])%MOD;
             }
         }
-        n >>= 1;
-        swap(now, nxt);
     }
-    ll ans=0;
-    for(int i=0;i<nn;i++){
-        if(s[i]=='0'){
-            ADD(ans,a[now][i]);
-        }
-    }
-    cout << ans << '\n';
+    return c;
 }
 
 int main() {
     ios::sync_with_stdio(0),cin.tie(0);
-    cin>>nn>>q;
-    MATRIX_SIZE=nn;
-    for(int i=0;i<nn;i++){
-        for(int j=0;j<nn;j++){
+    int n,q;
+    cin>>n>>q;
+    mat base(n,vl(n));
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
             char c;
             cin>>c;
-            matr[i][j] = c-'0';
+            base[i][j] = c-'0';
         }
     }
+    vector<mat> idx(61);
+    idx[0] = base;
+    for(int i=1;i<=60;i++){
+        idx[i] = idx[i-1]*idx[i-1];
+    }
     while(q--){
-        query();
+        mat res(1,vl(n));
+        string s;
+        cin>>s;
+        for(int i=0;i<n;i++){
+            res[0][i] = s[i]-'0';
+        }
+        ll k; 
+        cin>>k;
+        for(int i=0;k>>i;i++){
+            if((k>>i)&1) res = res*idx[i];
+        }
+        ll ans=0;
+        for(int i=0;i<n;i++){
+            if(s[i]=='0') ans = (ans+res[0][i])%MOD;
+        }
+        cout << ans << '\n';
     }
 }
