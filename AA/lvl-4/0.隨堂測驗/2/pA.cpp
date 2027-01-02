@@ -71,8 +71,8 @@ int main() {
     while(!pq.empty()){
         auto [u,dis,col] = pq.top();
         pq.pop();
-        if(done[{u,dis}]) continue;
-        done[{u,dis}] = 1;
+        if(done[{u,col}]) continue;
+        done[{u,col}] = 1;
         for(auto [v,w,c]:adj[u]){
             if(col==c) continue;
             if(dist.find({v,c})==dist.end()||dis+w<dist[{v,c}]){
