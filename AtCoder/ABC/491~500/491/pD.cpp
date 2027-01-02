@@ -46,13 +46,26 @@ int main() {
     cin>>n;
     vi a(n);
     ll ans=0;
-    vl pre(n+2);
     for(int i=0;i<n;i++){
         cin>>a[i];
         ans+=a[i];
     }
     sort(ALL(a));
-    for(int i=0;i<n;i++) pre[i+1] = pre[i]+a[i];
     int q;
     cin>>q;
+    ll cur=ans;
+    ll add=0;
+    int idx=0;
+    ll val=0;
+    while(q--){
+        ll x;
+        cin>>x;
+        add+=x;
+        val = max(0LL,val+x);
+        while(idx<n&&a[idx]<-add){
+            cur-=a[idx];
+            idx++;
+        }
+        cout << val*idx+cur+(n-idx)*add << '\n';
+    }
 }
